@@ -294,3 +294,16 @@ footer.site .legal { display: flex; justify-content: space-between; flex-wrap: w
   html { scroll-behavior: auto; }
   .btn, .card, .faq details { transition: none; }
 }
+
+/* Apple Watch showcase */
+.watches { display: flex; gap: 22px; justify-content: center; align-items: flex-start; }
+.watch { width: 200px; background: #0b1520; padding: 12px; border-radius: 54px; position: relative; box-shadow: var(--shadow-md), inset 0 0 0 1.5px #2a3a4c; }
+.watch::after { content: ""; position: absolute; right: -6px; top: 70px; width: 6px; height: 34px; border-radius: 0 4px 4px 0; background: #2a3a4c; }
+.watch img { display: block; width: 100%; height: auto; border-radius: 42px; }
+.watches .watch:nth-child(2) { margin-top: 70px; }
+@media (max-width: 720px) {
+  .watch { width: 150px; padding: 9px; border-radius: 42px; }
+  .watch img { border-radius: 33px; }
+  .watches { gap: 16px; }
+  .watches .watch:nth-child(2) { margin-top: 50px; }
+}
