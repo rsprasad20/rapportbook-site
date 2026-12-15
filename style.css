@@ -80,3 +80,15 @@ footer.site a { color: var(--muted); }
   .hero .shots img:nth-child(3) { display: none; }
   .hero .shots img { width: 42vw; }
 }
+
+/* Detail sections on the home page */
+.section-title { margin: 64px 0 8px; font-size: 1.6rem; }
+.section-lead { color: var(--muted, #5b6573); max-width: 640px; margin: 0 0 24px; }
+.split { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
+.split > img { width: 280px; height: auto; border-radius: 28px; box-shadow: 0 12px 40px rgba(16, 37, 66, .18); }
+.split.reverse { grid-template-columns: 1fr 280px; }
+.features.one { grid-template-columns: 1fr; }
+@media (max-width: 760px) {
+  .split, .split.reverse { grid-template-columns: 1fr; }
+  .split > img { margin: 0 auto; order: -1; }
+}
