@@ -445,3 +445,33 @@ form.join .btn { flex: none; }
 .founder-points li { display: flex; gap: 10px; align-items: flex-start; }
 .founder-points .ico-sm { flex: none; color: var(--gold-600); margin-top: 5px; }
 .founder-grid.long { align-items: start; } .founder-grid.long .founder-photo { position: sticky; top: 110px; } @media (max-width: 920px) { .founder-grid.long .founder-photo { position: static; } }
+
+/* ---------- Audience tabs (under the header bar) ---------- */
+header.site .aud { border-top: 1px solid var(--line); }
+header.site .aud-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+header.site .aud a { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 12px; text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent; transition: color .15s, border-color .15s, background .15s; }
+header.site .aud a:hover { color: var(--ink); background: var(--soft); }
+header.site .aud a[aria-current] { color: var(--ink); border-bottom-color: var(--gold); }
+header.site .aud a .ico-sm { flex: none; width: 20px; height: 20px; }
+header.site .aud a[aria-current] .ico-sm { color: var(--gold-600); }
+header.site .aud span { display: flex; flex-direction: column; line-height: 1.25; }
+header.site .aud b { font-size: 15px; font-weight: 650; }
+header.site .aud i { font-style: normal; font-size: 13px; color: var(--muted); }
+html { scroll-padding-top: 150px; }
+.mode .btn { margin-top: 18px; }
+@media (max-width: 600px) {
+  header.site .aud a { padding: 9px 6px; gap: 6px; }
+  header.site .aud i { display: none; }
+  header.site .aud b { font-size: 14px; }
+}
+/* Bolder tabs: a filled segmented control */
+header.site .aud { border-top: 1px solid var(--line); background: var(--soft); }
+header.site .aud-row { gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+header.site .aud a { border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); padding: 10px 14px; }
+header.site .aud a:hover { background: #fff; border-color: var(--navy-600); }
+header.site .aud a .ico-sm { color: var(--navy-600); }
+header.site .aud a[aria-current] { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+header.site .aud a[aria-current] i { color: rgba(255,255,255,.72); }
+header.site .aud a[aria-current] .ico-sm { color: var(--gold); }
+header.site .aud b { font-size: 16px; }
+html { scroll-padding-top: 160px; }
