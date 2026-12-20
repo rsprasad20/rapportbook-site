@@ -524,3 +524,9 @@ html { scroll-padding-top: 120px; }
 @media (max-width: 680px) { .why { grid-template-columns: 1fr; } }
 .cta-box p a { color: inherit; text-decoration: underline; }
 #story { padding-top: 72px; }
+
+/* Brand mark in place of a founder photo */
+.founder-photo.brand { background: none; box-shadow: none; border-radius: 22%; }
+.founder-photo.brand img.mark { border-radius: 22%; box-shadow: var(--shadow-md); }
+.founder-photo.brand { width: 220px; height: 220px; justify-self: center; }
+@media (max-width: 920px) { .founder-photo.brand { width: 120px; height: 120px; justify-self: start; } }
