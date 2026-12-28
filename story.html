@@ -32,7 +32,7 @@
     <a class="brand" href="index.html"><img src="images/icon.png" alt="" width="34" height="34">Rapport</a>
     <nav class="links" aria-label="Main"><a href="features.html">Features</a><a href="features.html#insights">Insights</a><a href="index.html#pricing">Pricing</a><a href="story.html" aria-current=page>Why Rapport</a><a href="support.html">Support</a></nav>
     <div class="actions">
-      <a class="btn btn-navy btn-sm" href="#join">Join the beta</a>
+      <a class="btn btn-navy btn-sm" href="#join">Tell me when it&#x27;s out</a>
       <details class="menu">
         <summary aria-label="Menu"><span></span><span></span><span></span></summary>
         <nav aria-label="Menu"><a href="features.html">Features</a><a href="features.html#insights">Insights</a><a href="index.html#pricing">Pricing</a><a href="story.html" aria-current=page>Why Rapport</a><a href="support.html">Support</a></nav>
@@ -71,13 +71,13 @@
   <div class="wrap cta-box">
     <div>
       <h2>Built for advisors like you.</h2>
-      <p>Join the beta and help shape what we build next. <a href="beta.html">How the beta works</a></p>
+      <p>Leave your email and we&#x27;ll tell you the day Rapport is on the App Store.</p>
     </div>
     <div class="cta-form"><form class="join dark" action="mailto:support@rapportbook.com" method="post" data-endpoint="" data-mailto="support@rapportbook.com">
         <label class="sr-only" for="email-6">Your email address</label>
         <input id="email-6" type="email" name="email" placeholder="Your work email" autocomplete="email" required>
         <input type="hidden" name="interest" value="advisor">
-        <button class="btn btn-gold" type="submit">Join the beta</button>
+        <button class="btn btn-gold" type="submit">Tell me when it&#x27;s out</button>
       </form></div>
   </div>
 </section>
@@ -89,7 +89,7 @@
       <a class="brand" href="index.html"><img src="images/icon.png" alt="" width="34" height="34">Rapport</a>
       <p>Rapport helps you remember the people who matter, clients and family alike.</p><p>No account. No Rapport servers. Your data stays yours.</p>
     </div>
-    <div><h4>Product</h4><a href="features.html">Features</a><a href="index.html#pricing">Pricing</a><a href="families.html">Family and Friends</a><a href="beta.html">The beta</a><a href="story.html">Why Rapport</a></div>
+    <div><h4>Product</h4><a href="features.html">Features</a><a href="index.html#pricing">Pricing</a><a href="families.html">Family and Friends</a><a href="story.html">Why Rapport</a></div>
     <div><h4>Support</h4><a href="support.html">Help centre</a><a href="mailto:support@rapportbook.com">Contact us</a><a href="https://www.linkedin.com/company/rapportbookapp/">LinkedIn</a></div>
     <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
   </div>
@@ -106,13 +106,13 @@ document.querySelectorAll('form.join').forEach(function (f) {
       var p = document.createElement('p'); p.className = 'join-done'; p.textContent = msg; f.replaceWith(p);
     };
     if (!f.dataset.endpoint) {
-      location.href = 'mailto:' + f.dataset.mailto + '?subject=' + encodeURIComponent('Rapport beta (' + f.interest.value + ')') +
-        '&body=' + encodeURIComponent('Please add me to the Rapport beta.\n\nEmail: ' + email);
+      location.href = 'mailto:' + f.dataset.mailto + '?subject=' + encodeURIComponent('Rapport launch (' + f.interest.value + ')') +
+        '&body=' + encodeURIComponent('Please tell me when Rapport is on the App Store.\n\nEmail: ' + email);
       done('Your email app has opened. Press send and you\u2019re on the list.');
       return;
     }
     fetch(f.dataset.endpoint, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw 0; done('Thank you. You\u2019re on the list, and we\u2019ll be in touch before launch.'); })
+      .then(function (r) { if (!r.ok) throw 0; done('Thank you. You\u2019re on the list, and we\u2019ll email you when Rapport is out.'); })
       .catch(function () { f.submit(); });
   });
 });
