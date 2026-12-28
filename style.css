@@ -188,7 +188,7 @@ header.site .actions { margin-left: auto; display: flex; align-items: center; ga
 .plan .price b { font-size: 44px; color: var(--ink); letter-spacing: -0.03em; line-height: 1; }
 .plan .price span { color: var(--muted); }
 .plan .desc { color: var(--muted); margin: 0 0 22px; font-size: 15.5px; }
-.plan .checks { margin-bottom: 28px; flex: 1; }
+.plan .checks { margin-bottom: 28px; flex: 1; align-content: start; }
 .plan .checks li { font-size: 15.5px; }
 .plan.featured { background: linear-gradient(170deg, var(--navy-900), var(--navy-700)); border-color: var(--navy-700); color: #c8d5e3; box-shadow: var(--shadow-lg); transform: scale(1.03); }
 .plan.featured h3, .plan.featured .price b, .plan.featured .checks li { color: #fff; }
