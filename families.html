@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#0a1f35">
 <link rel="icon" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/icon.png">
-<link rel="stylesheet" href="style.css?v=4664ce86">
+<link rel="stylesheet" href="style.css?v=045078cc">
 
 </head>
 <body>
@@ -47,12 +47,13 @@
     <div class="hero-copy">
       <h1>Never miss what matters to <em>the people you love.</em></h1>
       <p class="lead">Birthdays, anniversaries, gift ideas, festival greetings and the right time to call family abroad, with the message ready to send. Pay once, keep it for life.</p>
-      <form class="join dark" action="mailto:support@rapportbook.com" method="post" data-endpoint="" data-mailto="support@rapportbook.com">
+      <form class="join dark" action="https://app.kit.com/forms/10405826/subscriptions" method="post" data-endpoint="https://app.kit.com/forms/10405826/subscriptions" data-mailto="support@rapportbook.com">
         <label class="sr-only" for="email-3">Your email address</label>
-        <input id="email-3" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
-        <input type="hidden" name="interest" value="family">
+        <input id="email-3" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required aria-describedby="email-3-error">
+        <input type="hidden" name="fields[interest]" value="family">
         <button class="btn btn-gold" type="submit">Tell me when it&#x27;s out</button>
-      </form><p class="join-note">We'll email you once, when Rapport is on the App Store. Ask us to remove you any time.</p>
+        <p class="join-error" id="email-3-error" role="alert" hidden></p>
+      </form><p class="join-note">One email when Rapport is on the App Store, and nothing else. Unsubscribe any time. <a href="privacy.html">Privacy</a></p>
       <ul class="hero-points">
         <li><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free for up to 30 people</li>
         <li><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No subscription</li>
@@ -182,11 +183,12 @@
       <h2>Never miss a birthday again.</h2>
       <p>Coming soon to the App Store. Leave your email and we&#x27;ll tell you the day it&#x27;s out.</p>
     </div>
-    <div class="cta-form"><form class="join dark" action="mailto:support@rapportbook.com" method="post" data-endpoint="" data-mailto="support@rapportbook.com">
+    <div class="cta-form"><form class="join dark" action="https://app.kit.com/forms/10405826/subscriptions" method="post" data-endpoint="https://app.kit.com/forms/10405826/subscriptions" data-mailto="support@rapportbook.com">
         <label class="sr-only" for="email-4">Your email address</label>
-        <input id="email-4" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
-        <input type="hidden" name="interest" value="family">
+        <input id="email-4" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required aria-describedby="email-4-error">
+        <input type="hidden" name="fields[interest]" value="family">
         <button class="btn btn-gold" type="submit">Tell me when it&#x27;s out</button>
+        <p class="join-error" id="email-4-error" role="alert" hidden></p>
       </form></div>
   </div>
 </section>
@@ -209,20 +211,42 @@
 </footer>
 <script>
 document.querySelectorAll('form.join').forEach(function (f) {
+  var input = f.elements['email_address'], button = f.querySelector('button'), error = f.querySelector('.join-error');
+  var label = button.textContent, busy = false;
+  function done(title, text) {
+    var box = document.createElement('div'), b = document.createElement('b'), t = document.createElement('span');
+    box.className = 'join-done'; box.tabIndex = -1; box.setAttribute('role', 'status');
+    b.textContent = title; t.textContent = text; box.append(b, t);
+    f.replaceWith(box); box.focus({ preventScroll: true });
+  }
+  function fail(text) {
+    busy = false; button.disabled = false; button.textContent = label;
+    error.textContent = text; error.hidden = false; input.setAttribute('aria-invalid', 'true'); input.focus();
+  }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var email = f.email.value.trim(), done = function (msg) {
-      var p = document.createElement('p'); p.className = 'join-done'; p.textContent = msg; f.replaceWith(p);
-    };
+    if (busy) return;
+    var email = input.value.trim();
     if (!f.dataset.endpoint) {
-      location.href = 'mailto:' + f.dataset.mailto + '?subject=' + encodeURIComponent('Rapport launch (' + f.interest.value + ')') +
+      location.href = 'mailto:' + f.dataset.mailto + '?subject=' + encodeURIComponent('Rapport launch (' + f.elements['fields[interest]'].value + ')') +
         '&body=' + encodeURIComponent('Please tell me when Rapport is on the App Store.\n\nEmail: ' + email);
-      done('Your email app has opened. Press send and you\u2019re on the list.');
+      done('Your email app has opened.', 'Press send and you\u2019re on the list.');
       return;
     }
+    busy = true; button.disabled = true; button.textContent = 'Sending\u2026';
+    error.hidden = true; input.removeAttribute('aria-invalid');
     fetch(f.dataset.endpoint, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw 0; done('Thank you. You\u2019re on the list, and we\u2019ll email you when Rapport is out.'); })
-      .catch(function () { f.submit(); });
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.status === 'success') {
+          done('Check your inbox.', 'We\u2019ve sent a link to ' + email + '. Tap it to confirm, and we\u2019ll email you the day Rapport is out. Nothing there? Look in your spam folder.');
+        } else if (d.status === 'quarantined' && /^https:\/\/([a-z0-9-]+\.)*(kit|convertkit)\.com\//.test(d.url || '')) {
+          location.href = d.url;   // Kit asks this visitor to show they're a person
+        } else {
+          fail('That address didn\u2019t go through. Please check it and try again.');
+        }
+      })
+      .catch(function () { fail('We couldn\u2019t reach the sign-up list. Please check your connection and try again.'); });
   });
 });
 </script>

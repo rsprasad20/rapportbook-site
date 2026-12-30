@@ -334,6 +334,12 @@ form.join.dark input[type=email]::placeholder { color: #9fb2c6; }
 form.join .btn { flex: none; }
 .join-note { font-size: 13.5px; color: #93a5b9; margin: 10px 0 0; max-width: 520px; }
 .join-done { font-weight: 600; color: var(--gold); background: rgba(214,178,106,.12); border: 1px solid rgba(214,178,106,.35); border-radius: 12px; padding: 14px 18px; margin: 0; max-width: 520px; }
+.join-done b, .join-done span { display: block; }
+.join-done span { font-weight: 400; font-size: 15px; margin-top: 4px; overflow-wrap: anywhere; }
+.join-done:focus { outline: none; }
+.join-error { flex: 1 0 100%; margin: 0; font-size: 14px; color: #ffb4a8; }
+.join-error[hidden] { display: none; }
+form.join .btn[disabled] { opacity: .7; cursor: default; }
 .hero .join-note { margin-bottom: 0; }
 
 /* Single-phone hero */
